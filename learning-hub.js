@@ -1,6 +1,6 @@
 
 (()=>{'use strict';
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const levels=['A1','A2','B1','B2','C1','C2'];
 for(const x of ['creator-level','filter-level','path-level'])document.getElementById(x).innerHTML=(x==='filter-level'?'<option>All</option>':'')+levels.map(l=>'<option '+(l==='B1'?'selected':'')+'>'+l+'</option>').join('');
 const curriculum={
