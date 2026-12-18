@@ -1,0 +1,36 @@
+name: Linguistico Quality Checks
+
+on:
+  push:
+    branches: [main, "v2/**"]
+  pull_request:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    name: Validate site and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Static route, asset and syntax checks
+        run: node scripts/check-site.mjs
+      - name: Verify HTML responds from a local server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/linguistico-server.log 2>&1 &
+          sleep 2
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8765/ | grep -q 'id="universe"'
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8765/learning-hub.html | grep -q 'id="placement"'
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8765/v2.js | grep -q 'universe'
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8765/v2.css | grep -q '.universe'
+          echo "Local smoke checks passed."

@@ -3,6 +3,7 @@
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const levels=['A1','A2','B1','B2','C1','C2'];
 for(const x of ['creator-level','filter-level','path-level'])document.getElementById(x).innerHTML=(x==='filter-level'?'<option>All</option>':'')+levels.map(l=>'<option '+(l==='B1'?'selected':'')+'>'+l+'</option>').join('');
+const requestedLevel=new URLSearchParams(location.search).get('level');if(levels.includes(requestedLevel))document.getElementById('path-level').value=requestedLevel;
 const curriculum={
 A1:['Introduce yourself and others','People, places and daily routines','Numbers, dates, appointments','Food, shopping and practical requests','Be, have, present simple and questions','Short everyday reading and listening','Guided conversation and messages','Review and survival-English project'],
 A2:['Describe past experiences','Travel, directions and services','Plans and invitations','Comparison and personal opinions','Past simple, future forms and modals','Narratives and authentic short messages','Connected conversation and paragraph writing','Review and practical A2 project'],
