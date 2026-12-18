@@ -1,0 +1,330 @@
+/* ---------- Modern pastel refresh ---------- */
+:root{
+  --night:#0c1b2a;
+  --blush:#ffd8e6;
+  --peach:#ffd8bd;
+  --butter:#fff1b8;
+  --lavender:#d8c8ff;
+  --sky:#c8efff;
+  --mint-soft:#dff7ef;
+  --ink:#182f30;
+  --shock:#ff5cb8;
+  --shock-2:#7c5cff;
+  --line:#dde4e8;
+}
+
+/* Suggested palette replacements:
+   - use lavender, sky, blush and butter more often
+   - reduce old green dominance
+   - keep mint as a secondary support colour only
+*/
+
+.hero-v2{
+  background:
+    radial-gradient(ellipse at 76% 46%, rgba(255,92,184,.20), transparent 38%),
+    radial-gradient(ellipse at 30% 30%, rgba(124,92,255,.18), transparent 36%),
+    linear-gradient(120deg,#0a1827,#11223a 58%,#1a2440);
+}
+
+.btn-primary{
+  background: linear-gradient(135deg, var(--butter), #ffe0f3);
+  color:#1b2530;
+  box-shadow: 0 12px 26px rgba(255,92,184,.16);
+}
+.btn-primary:hover{ background: linear-gradient(135deg, #fff4c8, #ffe8f6); }
+
+.nav-cta,
+.btn-dark{
+  background: linear-gradient(135deg, #6f5dff, #ff5cb8);
+  color:white;
+}
+.nav-cta:hover,.btn-dark:hover{
+  filter:brightness(1.06);
+}
+
+.bento-hero{
+  background: linear-gradient(145deg,#7d5cff,#ff73bf 52%,#1f4467);
+}
+.bento-violet{background:#eadfff}
+.bento-turquoise{background:#ddf4ff}
+.bento-blue{background:#dcefff}
+.bento-peach{background:#ffe1d1}
+.bento-cream{background:#fff7e7}
+.bento-lime{background:#ffe0f3}
+.proof-strip{background:linear-gradient(90deg,#ffe6f1,#eef8ff,#fff4ca)}
+
+/* ---------- Success graph section ---------- */
+.success-graph{
+  padding-top:110px;
+  padding-bottom:110px;
+}
+.success-shell{
+  display:grid;
+  grid-template-columns: minmax(300px, .95fr) minmax(340px, 1.05fr);
+  gap:28px;
+  align-items:stretch;
+}
+.success-copy,
+.success-graph-frame{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:26px;
+  box-shadow:0 16px 44px rgba(17,34,54,.08);
+}
+.success-copy{
+  padding:34px;
+}
+.success-badge{
+  display:inline-flex;
+  padding:8px 12px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#fff4ca,#ffe0f3);
+  color:#6e558c;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.success-copy h3{
+  font:800 clamp(30px,3vw,44px)/1.14 Manrope,system-ui,sans-serif;
+  letter-spacing:-.04em;
+  margin:18px 0 14px;
+}
+.success-copy p{color:#66757a;max-width:510px}
+.success-points{
+  list-style:none;
+  padding:0;
+  margin:22px 0 28px;
+}
+.success-points li{
+  padding:9px 0;
+  font-size:14px;
+}
+.success-points li:before{
+  content:"✦";
+  color:var(--shock-2);
+  margin-right:10px;
+  font-weight:900;
+}
+.success-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.success-visual{
+  position:relative;
+  min-height:580px;
+}
+.success-ambient{
+  position:absolute;
+  inset:auto;
+  border-radius:50%;
+  filter:blur(30px);
+  opacity:.55;
+}
+.success-ambient-one{
+  width:180px;height:180px;
+  background:#ff7acb;
+  top:-20px;right:30px;
+}
+.success-ambient-two{
+  width:220px;height:220px;
+  background:#8f7bff;
+  bottom:30px;left:10px;
+}
+.success-graph-frame{
+  position:relative;
+  height:100%;
+  min-height:580px;
+  padding:28px 28px 28px 28px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,92,184,.08), transparent 24%),
+    radial-gradient(circle at 18% 80%, rgba(124,92,255,.09), transparent 24%),
+    linear-gradient(180deg,#fff,#fbfcff);
+}
+.success-grid{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 63px, rgba(114,133,160,.08) 63px 64px),
+    repeating-linear-gradient(90deg, transparent 0 63px, rgba(114,133,160,.08) 63px 64px);
+  opacity:.8;
+}
+.success-axis{
+  position:absolute;
+  left:16px;
+  top:20px;
+  bottom:120px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  z-index:2;
+}
+.success-axis span{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:#8895a2;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+}
+.success-road{
+  position:absolute;
+  left:82px;
+  right:38px;
+  top:60px;
+  bottom:176px;
+  z-index:2;
+}
+.success-road:before{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:78%;
+  border-radius:34px;
+  background:
+    linear-gradient(180deg, rgba(255,92,184,.10), rgba(124,92,255,.08)),
+    linear-gradient(135deg,#dcefff,#ffe5f2 58%,#fff4c4);
+  clip-path: polygon(0 100%, 16% 84%, 33% 72%, 46% 64%, 61% 48%, 75% 31%, 100% 0, 100% 100%);
+  box-shadow: inset 0 0 0 1px rgba(102,120,150,.08);
+}
+.road-node{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  width:48px;height:48px;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid rgba(107,124,145,.18);
+  box-shadow:0 10px 24px rgba(34,55,79,.10);
+  font-size:12px;
+  font-weight:900;
+  color:#35485c;
+}
+.road-a1{left:2%;bottom:4%}
+.road-a2{left:18%;bottom:17%}
+.road-b1{left:34%;bottom:28%}
+.road-b2{left:48%;bottom:38%}
+.road-c1{left:65%;bottom:55%}
+.road-c2{right:1%;top:2%}
+.student-avatar{
+  --avatar-x: 2%;
+  --avatar-y: 4%;
+  position:absolute;
+  left:var(--avatar-x);
+  bottom:var(--avatar-y);
+  width:44px;height:72px;
+  transition:left .55s ease, bottom .55s ease, transform .35s ease;
+  z-index:3;
+}
+.avatar-head{
+  width:22px;height:22px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#6c4cff,#ff72b9);
+  margin:0 auto 2px;
+  box-shadow:0 6px 12px rgba(124,92,255,.25);
+}
+.avatar-body{
+  width:28px;height:44px;
+  margin:0 auto;
+  border-radius:18px 18px 14px 14px;
+  background:linear-gradient(180deg,#ffe89d,#ffb7d9);
+  border:2px solid #fff;
+  box-shadow:0 8px 14px rgba(255,92,184,.18);
+}
+.avatar-glow{
+  position:absolute;
+  inset:auto;
+  left:50%;bottom:-4px;
+  width:52px;height:18px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:rgba(255,92,184,.22);
+  filter:blur(8px);
+}
+.success-levels{
+  position:absolute;
+  left:20px;right:20px;bottom:20px;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  z-index:3;
+}
+.level-step{
+  border:1px solid rgba(116,132,150,.16);
+  border-radius:16px;
+  background:#fff;
+  padding:12px 10px;
+  text-align:left;
+  box-shadow:0 8px 18px rgba(35,51,72,.06);
+}
+.level-step.active{
+  background:linear-gradient(135deg,#fff0f7,#f0efff);
+  border-color:rgba(255,92,184,.24);
+  transform:translateY(-2px);
+}
+.level-step b{
+  display:block;
+  font-size:13px;
+}
+.level-step span{
+  display:block;
+  margin-top:4px;
+  color:#71808d;
+  font-size:11px;
+  line-height:1.4;
+}
+.success-metric-card{
+  position:absolute;
+  top:18px;
+  right:18px;
+  z-index:4;
+  width:min(280px,42%);
+  background:rgba(255,255,255,.86);
+  backdrop-filter: blur(10px);
+  border:1px solid rgba(119,137,160,.14);
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 16px 32px rgba(22,34,54,.10);
+}
+.metric-label{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.13em;
+  color:#8895a2;
+}
+.success-metric-card strong{
+  display:block;
+  font:800 22px/1.2 Manrope,system-ui,sans-serif;
+  letter-spacing:-.03em;
+  margin:8px 0 8px;
+}
+.success-metric-card p{
+  margin:0;
+  color:#66757a;
+  font-size:12px;
+  line-height:1.55;
+}
+
+@media (max-width: 980px){
+  .success-shell{grid-template-columns:1fr}
+}
+@media (max-width: 720px){
+  .success-graph-frame{padding:20px}
+  .success-visual{min-height:640px}
+  .success-graph-frame{min-height:640px}
+  .success-axis{display:none}
+  .success-road{left:24px;right:24px;top:88px;bottom:210px}
+  .success-levels{
+    grid-template-columns:repeat(2,1fr);
+    bottom:18px;
+  }
+  .success-metric-card{
+    width:auto;
+    left:20px;
+    right:20px;
+    top:18px;
+  }
+}
