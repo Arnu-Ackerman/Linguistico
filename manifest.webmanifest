@@ -1,0 +1,18 @@
+{
+  "name": "Linguistico — Learn & Teach English",
+  "short_name": "Linguistico",
+  "description": "English learning, lesson creation, comprehension, placement and Business English with Andromeda.",
+  "start_url": "./learning-hub.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#173e3c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

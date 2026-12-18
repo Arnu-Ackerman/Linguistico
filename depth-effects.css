@@ -1,0 +1,20 @@
+
+/* Accessible, lightweight 3D visual depth for web and installed app */
+:root{--depth-shadow:0 14px 32px rgba(10,58,46,.13)}
+.hero{isolation:isolate}
+.hero:after{content:"";pointer-events:none;position:absolute;right:-7vw;top:10%;width:min(48vw,490px);height:min(48vw,490px);border-radius:36%;transform:rotate(-21deg) perspective(780px) rotateY(-22deg);background:radial-gradient(circle at 36% 26%,#eeffce90,transparent 22%),linear-gradient(145deg,#9adbb146,#74b5a21a 60%,#173a4033);border:1px solid #f0ffdf4d;box-shadow:inset 18px 20px 35px #ffffff23,22px 25px 80px #102d2520;z-index:0}
+.hero>.wrap,.hero .hero-content{position:relative;z-index:2}
+.card,.tool-grid>button,.paper,.panel,.preview{transform:translateZ(0);box-shadow:0 8px 16px rgba(14,51,42,.045),0 20px 42px rgba(14,51,42,.04)}
+.card,.tool-grid>button{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;transform-origin:center}
+.card:hover,.tool-grid>button:hover{transform:perspective(900px) translateY(-6px) rotateX(1.5deg);box-shadow:0 18px 38px rgba(17,57,48,.16),0 4px 8px rgba(17,57,48,.06);border-color:#9fcab2}
+.btn,.button{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover,.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #123e3030}
+#andromeda-launch{background:linear-gradient(135deg,#164e46,#386b66);box-shadow:0 7px 16px #12382f40,0 19px 38px #12382f30;border:1px solid #a9e6c064}
+#andromeda-launch .star{box-shadow:inset 1px 2px 3px #fff9,0 3px 8px #092f2444}
+#andromeda-panel{box-shadow:0 8px 20px #103c3025,0 30px 80px #103c3060}
+@media(max-width:740px){
+.hero:after{width:75vw;height:75vw;right:-38vw;top:3%;opacity:.38}
+.card:hover,.tool-grid>button:hover{transform:none}
+.card:active,.tool-grid>button:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){.card,.tool-grid>button,.btn,.button{transition:none!important;transform:none!important}.card:hover,.tool-grid>button:hover{transform:none!important}}

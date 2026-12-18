@@ -1,0 +1,26 @@
+
+/* Homepage 3D camera journey */
+.journey3d{position:relative;height:460vh;isolation:isolate;background:#061e29;color:#f7fff9}
+.journey3d-stage{position:sticky;top:0;height:100dvh;min-height:500px;overflow:hidden;perspective:900px;background:radial-gradient(ellipse at 50% 63%,#287b7866,transparent 50%),linear-gradient(#071c30,#0b3640)}
+.journey3d-stage:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#edffed99 1px,transparent 1.5px),radial-gradient(#c8f8fc77 1px,transparent 1.5px);background-size:77px 81px,137px 119px;background-position:0 0,30px 51px;opacity:.65}
+.journey3d-title{position:absolute;left:6%;right:6%;top:10%;z-index:4;pointer-events:none}
+.journey3d-title small{letter-spacing:.2em;font-size:11px;font-weight:700;color:#c8f3bc}
+.journey3d-title h2{font:750 clamp(35px,5vw,69px)/1.08 Manrope,system-ui,sans-serif;letter-spacing:-.055em;color:white;max-width:680px;margin:12px 0}
+.journey3d-title h2 em{font:inherit;color:#dcf59f}
+.journey3d-title p{max-width:520px;color:#c9dfdc;font-size:15px}
+.journey3d-world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.journey3d-grid{position:absolute;left:-100%;width:300%;height:1300px;top:59%;transform:rotateX(79deg) translateZ(-230px);transform-origin:center top;background:repeating-linear-gradient(90deg,#98e9cc32 0 2px,transparent 2px 150px),repeating-linear-gradient(0deg,#98e9cc29 0 2px,transparent 2px 150px);mask-image:linear-gradient(transparent,#0008 18%,#0008 67%,transparent)}
+.journey3d-node{position:absolute;left:50%;top:61%;width:clamp(205px,27vw,330px);min-height:145px;padding:21px 23px;border-radius:20px;border:1px solid #ffffffd0;background:linear-gradient(140deg,#c6f3d0,#f5fff3 60%,#b8e7d1);box-shadow:inset 6px 8px 18px #ffffffad,0 30px 80px #010d1770;color:#143e39;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity;opacity:0}
+.journey3d-node:nth-of-type(3n){background:linear-gradient(140deg,#e1d3f5,#f8f0ff)}
+.journey3d-node:nth-of-type(4n){background:linear-gradient(140deg,#f6dfb5,#fff9ea)}
+.journey3d-node b{font:800 12px system-ui;color:#376a55;letter-spacing:.15em}
+.journey3d-node strong{display:block;margin:12px 0;font:800 clamp(19px,2vw,26px)/1.15 Manrope,system-ui}
+.journey3d-node span{font-size:12px;color:#47685f}
+.journey3d-node:after{content:"✦";position:absolute;top:-31px;left:13px;color:#d9ffb0;font-size:25px;text-shadow:0 0 18px #deffa4}
+.journey3d-hud{position:absolute;left:6%;right:6%;bottom:6%;display:flex;align-items:center;gap:16px;z-index:5;font-size:12px;color:#dcefe7}
+.journey3d-meter{flex:1;max-width:350px;background:#ffffff44;height:5px;border-radius:20px;overflow:hidden}.journey3d-meter i{display:block;height:100%;width:0;background:#e0faa2}
+.journey3d-hud a{background:#dcf49e;color:#143c35;padding:12px 16px;border-radius:11px;font-weight:800;white-space:nowrap}
+.journey3d-hint{position:absolute;left:50%;top:65%;transform:translate(-50%,-50%);text-align:center;color:#e1faf1;font-size:13px;z-index:3;pointer-events:none}.journey3d-hint span{font-size:27px;display:block}
+@media(max-width:720px){.journey3d{height:390vh}.journey3d-title{top:6%;}.journey3d-title h2{font-size:clamp(34px,9vw,46px)}.journey3d-title p{font-size:12px}.journey3d-node{width:min(58vw,250px);min-height:128px;padding:14px 16px}.journey3d-node strong{font-size:18px}.journey3d-hud{gap:9px;bottom:12%;flex-wrap:wrap}.journey3d-hud a{padding:10px}.journey3d-hint{top:70%}}
+@media(prefers-reduced-motion:reduce){.journey3d{height:auto;padding:210px 18px 40px}.journey3d-stage{position:relative;height:auto;padding:120px 0 35px;overflow:visible}.journey3d-title{top:-175px}.journey3d-world{position:relative;display:grid;gap:15px;transform:none!important}.journey3d-grid,.journey3d-hint{display:none}.journey3d-node{position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;width:100%;max-width:440px;margin:auto}.journey3d-hud{position:relative;inset:auto;margin:20px 6%}.journey3d-title p{font-size:14px}}
+@media print{.journey3d{display:none!important}}
