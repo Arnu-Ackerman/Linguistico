@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mobile-shell.css?v=2"><link rel="stylesheet" href="v2.css?v=1">
+<link rel="stylesheet" href="mobile-shell.css?v=2"><link rel="stylesheet" href="v2.css?v=1"><link rel="stylesheet" href="SUCCESS_GRAPH_STYLES.css?v=3">
 </head>
 <body class="v2-site">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +67,94 @@
 <div class="universe-scrollnote"><span>↓</span> SCROLL TO TRAVEL</div>
 </div>
 </section>
+  <section id="success-graph" class="success-graph section-wrap" aria-labelledby="success-graph-title">
+  <div class="section-top">
+    <div>
+      <p class="eyebrow deep">FOLLOW THE ROAD TO SUCCESS</p>
+      <h2 id="success-graph-title">Watch your learner<br><em>climb to the next level.</em></h2>
+    </div>
+    <p>
+      A visual journey from A1 to C2. As learners move forward, their avatar climbs the road,
+      their confidence grows, and each level unlocks more real-world ability.
+    </p>
+  </div>
+
+  <div class="success-shell">
+    <div class="success-copy">
+      <div class="success-badge">PROGRESS THAT FEELS REAL</div>
+      <h3>Learning should look like momentum.</h3>
+      <p>
+        This visual roadmap turns progression into something tangible. Each milestone shows what changes
+        when a student moves up a level, making the path feel exciting, clear and marketable.
+      </p>
+      <ul class="success-points">
+        <li>Clear A1–C2 growth story</li>
+        <li>Avatar-based progress motivation</li>
+        <li>Premium visual identity with stronger conversion energy</li>
+        <li>Useful for marketing, onboarding and product storytelling</li>
+      </ul>
+      <div class="success-actions">
+        <a class="btn btn-primary" href="learning-hub.html#placement">Find my level ↗</a>
+        <a class="btn btn-dark" href="learning-hub.html#placement">Build my learning path ↗</a>
+      </div>
+    </div>
+
+    <div class="success-visual" aria-label="Student avatar climbing the road to success">
+      <div class="success-ambient success-ambient-one" aria-hidden="true"></div>
+      <div class="success-ambient success-ambient-two" aria-hidden="true"></div>
+
+      <div class="success-graph-frame">
+        <div class="success-grid" aria-hidden="true"></div>
+        <div class="success-axis success-axis-y">
+          <span>Confidence</span>
+          <span>Fluency</span>
+          <span>Independence</span>
+        </div>
+
+        <div class="success-road" aria-hidden="true">
+          <span class="road-node road-a1">A1</span>
+          <span class="road-node road-a2">A2</span>
+          <span class="road-node road-b1">B1</span>
+          <span class="road-node road-b2">B2</span>
+          <span class="road-node road-c1">C1</span>
+          <span class="road-node road-c2">C2</span>
+          <div class="student-avatar" id="student-avatar" aria-hidden="true">
+            <div class="avatar-head"></div>
+            <div class="avatar-body"></div>
+            <div class="avatar-glow"></div>
+          </div>
+        </div>
+
+        <div class="success-levels">
+          <button class="level-step active" data-graph-level="A1" aria-pressed="true">
+            <b>A1</b><span>First contact</span>
+          </button>
+          <button class="level-step" data-graph-level="A2" aria-pressed="false">
+            <b>A2</b><span>Everyday explorer</span>
+          </button>
+          <button class="level-step" data-graph-level="B1" aria-pressed="false">
+            <b>B1</b><span>Connected worlds</span>
+          </button>
+          <button class="level-step" data-graph-level="B2" aria-pressed="false">
+            <b>B2</b><span>Professional horizon</span>
+          </button>
+          <button class="level-step" data-graph-level="C1" aria-pressed="false">
+            <b>C1</b><span>Beyond fluency</span>
+          </button>
+          <button class="level-step" data-graph-level="C2" aria-pressed="false">
+            <b>C2</b><span>Language mastery</span>
+          </button>
+        </div>
+
+        <div class="success-metric-card" id="success-metric-card">
+          <span class="metric-label">CURRENT MILESTONE</span>
+          <strong>A1 · First contact</strong>
+          <p>Understand very simple questions, basic introductions and everyday words.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="ecosystem" class="feature-section section-wrap">
 <div class="section-top"><div><p class="eyebrow deep">ALL YOUR POSSIBILITIES / ONE PLACE</p><h2>Everything you need.<br><em>Nothing holding you back.</em></h2></div><p>Discover the tools that turn English learning into consistent progress, and teaching into something more creative.</p></div>
 <div class="bento">
@@ -99,4 +187,4 @@
 <footer class="site-footer"><div><a class="brand-logo footer-brand" href="./"><img src="icon.svg" width="38" height="38" alt=""><span>linguistico<small>LEARN · CREATE · GROW</small></span></a><p>Thoughtful English learning for a world of possibility.</p></div><div><b>Discover</b><a href="#universe">Explore the universe</a><a href="#ecosystem">Features</a><a href="#pathway">Learning paths</a></div><div><b>Learn & teach</b><a href="learning-hub.html#placement">Placement tests</a><a href="learning-hub.html#teachers">Lesson creator</a><a href="learning-hub.html#business">Business English</a></div><div><b>Resources</b><a href="learning-hub.html#news">News literacy</a><a href="learning-hub.html#resources">Lesson library</a><a href="legacy-home.html">Original site archive</a></div><div class="footer-bottom">© Linguistico · Designed for real learning. <span>V2 interface preview · Features under active development.</span></div></footer>
 <script defer src="app-shell.js?v=2"></script>
 <script defer src="v2.js?v=1"></script>
-</body></html>
+<script defer src="SUCCESS_GRAPH_SCRIPT.js?v=3"></script></body></html>
