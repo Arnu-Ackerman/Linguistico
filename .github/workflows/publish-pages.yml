@@ -1,0 +1,53 @@
+name: Publish Linguistico Website
+
+# Deployment only: no scheduled health checks, polling, or AI activity.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**'
+      - '!README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: linguistico-pages-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+
+      - name: Prepare clean Pages artifact
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          tar --exclude='./.git' --exclude='./.github' --exclude='./_site' --exclude='./archive' --exclude='./Linguistico[1]' -cf - . | tar -xf - -C _site
+          touch _site/.nojekyll
+          test -s _site/index.html
+          test -s _site/monitoring.html
+          test -s _site/monitoring.js
+          test -s _site/portal.html
+          echo "Publishing project root with index.html, monitoring.html and portal.html."
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
