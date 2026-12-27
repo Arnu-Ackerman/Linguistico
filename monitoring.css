@@ -47,3 +47,15 @@
 .manual-github-result strong{color:#383656}
 .manual-github-result a{color:#7052ba;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:800px){.manual-check-panel .ops-panel-head,.manual-workflow-status{flex-direction:column;align-items:flex-start}.manual-actions{justify-content:flex-start}.manual-results{grid-template-columns:1fr}}
+
+/* V3: approval-first consolidated checks */
+.approval-dialog{border:1px solid #e4dcf4;border-radius:22px;padding:27px;width:min(520px,calc(100vw - 24px));max-height:90vh;color:#292944;background:white;box-shadow:0 24px 80px #2623427a}
+.approval-dialog::backdrop{background:#19172dc4;backdrop-filter:blur(4px)}
+.approval-dialog h2{font-size:27px;margin:9px 0 15px}
+.approval-dialog p{font-size:13px;line-height:1.7}
+.approval-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
+#review-with-chatgpt:disabled,#run-complete-check:disabled{opacity:.55;cursor:not-allowed}
+.manual-summary{margin-top:5px}
+.manual-github-result{background:#f9f8ff}
+.manual-github-result:empty{display:none}
+@media(max-width:600px){.approval-dialog{padding:20px}.manual-summary{align-items:flex-start}}

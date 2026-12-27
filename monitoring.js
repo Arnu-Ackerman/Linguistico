@@ -57,7 +57,7 @@ function display(){
  $('#insights').replaceChildren(...panels);
  $('#monitor-status').textContent='Arnu-Ackerman/Linguistico · Public GitHub data only · Last refreshed '+(state.updated?new Date(state.updated).toLocaleString():'never')+' · No background polling.';
 }
-const manualRun={at:null,results:[],githubSummary:null};
+const manualRun={at:null,results:[],githubSummary:null,githubRun:null,githubError:null};
 function report(){
  const f=state.workflows.filter(w=>w.conclusion&&w.conclusion!=='success');
  return [
@@ -76,7 +76,7 @@ function report(){
  ].join('\n');
 }
 async function refresh(){
- const button=$('#refresh-monitor');button.disabled=true;button.textContent='Loading…';
+ // Only called after the user approves a complete check.
  state.errors=[];
  const result=await Promise.allSettled([load('/actions/runs?per_page=15'),load('/commits?sha=main&per_page=10')]);
  if(result[0].status==='fulfilled')state.workflows=result[0].value.workflow_runs||[];
@@ -85,7 +85,7 @@ async function refresh(){
  else {state.errors.push('Commits: '+result[1].reason?.message);state.commits=[]}
  state.updated=new Date().toISOString();
  $('#last-fetched').textContent='Updated '+new Date(state.updated).toLocaleTimeString();
- button.disabled=false;button.textContent='↻ Refresh insights';display();
+ display();
 }
 
 /* These requests only run after an explicit click. No interval or scheduled checks. */
@@ -123,9 +123,7 @@ async function testPublicFile(spec){
  return 'HTTP '+response.status+' · '+spec.expect.length+' content assertions passed';
 }
 async function runSiteChecks(){
- const button=$('#run-manual-checks');
- if(button.disabled)return;
- button.disabled=true;button.textContent='Running checks…';
+ // The caller handles approval and the run state.
  manualRun.results=[];manualRun.at=null;
  $('#manual-overall').className='ops-status pending';$('#manual-overall').textContent='Running';
  $('#manual-count').textContent='Checking '+publicChecks.length+' public files…';
@@ -151,11 +149,11 @@ async function runSiteChecks(){
  $('#manual-overall').textContent=allPassed?'All passed':'Needs attention';
  $('#manual-count').textContent=passed+' passed · '+(publicChecks.length-passed)+' failed';
  $('#manual-timestamp').textContent='Checked '+new Date(manualRun.at).toLocaleString();
- button.disabled=false;button.textContent='▶ Run site checks';
+ // Results remain visible on the page.
 }
 async function fetchManualWorkflowStatus(){
- const button=$('#refresh-workflow-status');
- button.disabled=true;button.textContent='Checking GitHub…';
+ manualRun.githubRun=null;
+ manualRun.githubError=null;
  const node=$('#manual-github-result');node.textContent='Looking up the latest manual quality-check run…';
  try{
   const data=await load('/actions/workflows/site-checks.yml/runs?per_page=5');
@@ -166,6 +164,7 @@ async function fetchManualWorkflowStatus(){
    manualRun.githubSummary='no manually triggered runs';return;
   }
   const run=runs[0],at=new Date(run.created_at).toLocaleString(),status=statusText(run);
+  manualRun.githubRun={status,sha:run.head_sha||'',url:run.html_url||'',created_at:run.created_at};
   manualRun.githubSummary=status+' · '+at+' · '+run.head_sha.slice(0,7);
   const heading=document.createElement('strong');
   heading.textContent='Latest manual GitHub run: '+status.toUpperCase();
@@ -174,18 +173,101 @@ async function fetchManualWorkflowStatus(){
   node.append(heading,copy,link);
  }catch(error){
   manualRun.githubSummary='status unavailable: '+(error.message||String(error));
+  manualRun.githubError=error.message||String(error);
   node.textContent='Unable to read workflow status: '+(error.message||String(error))+'. Open GitHub Actions directly to check.';
- }finally{
-  button.disabled=false;button.textContent='↻ Refresh GitHub status';
  }
 }
-$('#run-manual-checks').addEventListener('click',runSiteChecks);
-$('#refresh-workflow-status').addEventListener('click',fetchManualWorkflowStatus);
-
-$('#refresh-monitor').addEventListener('click',refresh);
-$('#copy-report').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(report());$('#copy-report').textContent='Copied';setTimeout(()=>$('#copy-report').textContent='Copy for ChatGPT',1700)}
- catch{$('#copy-report').textContent='Copy failed; use HTTPS'}
+/* Consolidated review is deliberately rule-based and operates on public statuses only.
+   It is not Andromeda, it is not an AI API call, and no external analysis happens on page load. */
+function consolidatedReview(){
+ const passed=manualRun.results.filter(r=>r?.status==='PASS').length;
+ const failed=manualRun.results.filter(r=>r?.status==='FAIL');
+ const githubErrors=state.errors.length+(manualRun.githubError?1:0);
+ const deploy=state.workflows.find(r=>/publish linguistico website|pages build and deployment/i.test(r.name));
+ const latestSha=state.commits[0]?.sha||'';
+ const manual=manualRun.githubRun;
+ const findings=[];
+ if(failed.length){
+  findings.push(insight(failed.length+' public site check(s) failed',failed.map(r=>r.title+': '+r.detail).join(' | ')+' Check the associated file, website URL or Pages artifact before publishing changes.','fail'));
+ }else if(passed===publicChecks.length){
+  findings.push(insight('All eight live site checks passed','The public routes and key scripts returned the expected content. This checks availability and basic content only; it does not establish student account security or exercise correctness.','ok'));
+ }else{
+  findings.push(insight('Some public checks were not verified','Review the individual check cards and rerun only when you choose.','wait'));
+ }
+ if(githubErrors){
+  findings.push(insight('GitHub status partly unavailable',state.errors.concat(manualRun.githubError?[manualRun.githubError]:[]).join(' · ')+' API rate limits or network failures may prevent verification; do not interpret missing data as success.','fail'));
+ }
+ if(!deploy) findings.push(insight('Deployment status could not be verified','No recent publishing run was found in GitHub results. Check GitHub Actions and the live website before assuming deployment succeeded.','wait'));
+ else if(deploy.conclusion!=='success')findings.push(insight('Publishing needs attention','Latest publishing run: '+statusText(deploy)+'. Review its workflow steps before treating the release as deployed.','fail'));
+ else if(latestSha&&deploy.head_sha!==latestSha)findings.push(insight('Deployment may lag behind main','The latest published workflow uses '+deploy.head_sha.slice(0,7)+' while the newest commit is '+latestSha.slice(0,7)+'. Check whether a newer deployment is running or failed.','wait'));
+ else findings.push(insight('Current published workflow succeeded','Latest deployment is successful'+(latestSha?' at commit '+latestSha.slice(0,7):'')+'. This does not replace full functional testing.','ok'));
+ if(manual){
+  const isHead=!!latestSha&&manual.sha===latestSha;
+  if(manual.status==='success'&&isHead)findings.push(insight('Manual GitHub code checks passed on latest commit','GitHub validated source files on commit '+latestSha.slice(0,7)+'.','ok'));
+  else if(['failure','cancelled','timed_out'].includes(manual.status))findings.push(insight('Manual GitHub checks need review','Last manually triggered code test: '+manual.status+'. Open its GitHub run to inspect which step failed or was cancelled.','fail'));
+  else if(manual.status==='success')findings.push(insight('Last manual GitHub code check is outdated','The last passing manual check was on '+manual.sha.slice(0,7)+', not the latest commit. Run GitHub source checks manually if you need verification of the new code.','wait'));
+  else findings.push(insight('Manual GitHub code checks: '+manual.status,'The workflow is not finished. It will not be polled; approve another complete check to update the result.','wait'));
+ }else if(!manualRun.githubError){
+  findings.push(insight('Full source-code checks have not been run manually','Site checks cannot verify syntax for every repository file. To do that, start Linguistico Quality Checks in GitHub Actions with Run workflow → main, then approve a new complete check here.','wait'));
+ }
+ findings.push(insight('AI and private-data safeguards unchanged','No Andromeda model, paid AI service, student records or Preply/Calendar account data were accessed. The recommendations above were generated locally from status rules.','ok'));
+ $('#insights').replaceChildren(...findings);
+ const concernCount=failed.length+githubErrors+(!deploy||deploy.conclusion!=='success'?1:0)+(manual&&['failure','cancelled','timed_out'].includes(manual.status)?1:0);
+ $('#metric-alerts').textContent=String(concernCount);
+ $('#detail-alerts').textContent=concernCount?'Findings need review':'No confirmed failures in this run';
+ if(manualRun.githubRun){
+  $('#detail-tests').textContent=(manualRun.githubRun.sha===latestSha?'Latest commit · ':'Historical · ')+new Date(manualRun.githubRun.created_at).toLocaleDateString();
+  $('#metric-tests').textContent=manualRun.githubRun.status;
+ }else{
+  $('#metric-tests').textContent=manualRun.githubError?'Unavailable':'Not run';
+  $('#detail-tests').textContent=manualRun.githubError?'Cannot retrieve status':'Start manually in GitHub Actions';
+ }
+ if(githubErrors&&!failed.length) {
+  $('#manual-overall').textContent='Partially verified';
+  $('#manual-overall').className='ops-status pending';
+ }
+ $('#last-fetched').textContent='Checked '+new Date().toLocaleTimeString();
+ $('#review-with-chatgpt').disabled=false;
+}
+async function runCompleteCheck(){
+ const button=$('#run-complete-check');
+ button.disabled=true;button.textContent='Checking…';
+ $('#review-with-chatgpt').disabled=true;
+ $('#insights').replaceChildren(insight('Running approved checks','Reading public site files and GitHub status once. Results will appear below; no recurring requests are scheduled.','wait'));
+ try{
+  const results=await Promise.allSettled([runSiteChecks(),refresh(),fetchManualWorkflowStatus()]);
+  const rejected=results.filter(r=>r.status==='rejected');
+  for(const e of rejected)state.errors.push('Unexpected checker error: '+(e.reason?.message||String(e.reason)));
+  consolidatedReview();
+ }catch(error){
+  $('#insights').replaceChildren(insight('Check could not complete',error.message||String(error),'fail'));
+ }finally{
+  button.disabled=false;button.textContent='▶ Run complete check';
+ }
+}
+function compactPublicReport(){
+ const deploy=state.workflows.find(r=>/publish linguistico website|pages build and deployment/i.test(r.name));
+ const sha=state.commits[0]?.sha?.slice(0,7)||'unknown';
+ return [
+ 'Review the following public Linguistico website health results. Identify important failures, possible root causes, the safest fixes, and what else needs explicit verification. Do not schedule checks, alter repositories or use AI on student data without my separate approval.',
+ 'Repo: https://github.com/Arnu-Ackerman/Linguistico ; latest commit: '+sha,
+ 'Site verification date: '+(manualRun.at||'unknown'),
+ ...manualRun.results.slice(0,8).map(r=>r.title+': '+r.status+' ('+r.detail.slice(0,120)+')'),
+ 'Publishing: '+(deploy?statusText(deploy)+' at '+String(deploy.head_sha).slice(0,7):'not available'),
+ 'Latest manual source-code check: '+(manualRun.githubSummary||'not available'),
+ 'GitHub retrieval errors: '+(state.errors.concat(manualRun.githubError?[manualRun.githubError]:[]).join('; ')||'none'),
+ 'These are website reachability and source status tests, not verified private student account tests.'
+ ].join('\n').slice(0,2400);
+}
+const approval=$('#check-approval');
+$('#run-complete-check').addEventListener('click',()=>approval.showModal());
+approval.addEventListener('close',()=>{if(approval.returnValue==='approve')runCompleteCheck()});
+$('#review-with-chatgpt').addEventListener('click',()=>{
+ if(!manualRun.at)return;
+ const allowed=window.confirm('Open ChatGPT with the public Linguistico check results? Only public website/GitHub statuses will be included. A separate ChatGPT conversation will open and may require you to submit the message. Nothing about students, passwords or API keys is shared.');
+ if(!allowed)return;
+ const url='https://chatgpt.com/?q='+encodeURIComponent(compactPublicReport());
+ window.open(url,'_blank','noopener,noreferrer');
 });
-refresh();
+// No status reads on page load. Every check requires an explicit approval click.
 })();
