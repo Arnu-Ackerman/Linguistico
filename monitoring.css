@@ -59,3 +59,8 @@
 .manual-github-result{background:#f9f8ff}
 .manual-github-result:empty{display:none}
 @media(max-width:600px){.approval-dialog{padding:20px}.manual-summary{align-items:flex-start}}
+
+/* Owner-approved manual repair actions */
+.repair-actions{display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(125deg,#f0ebff,#eaf7ff);padding:20px;margin:17px 0;border:1px solid #d9d0f2;border-radius:15px}
+.repair-actions h3{margin:4px 0 7px;font-size:19px}.repair-actions p{font-size:12px;max-width:620px;margin:0}.repair-buttons{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.repair-buttons button{white-space:nowrap}.repair-buttons button:disabled{opacity:.52;cursor:not-allowed}
+@media(max-width:900px){.repair-actions{flex-direction:column;align-items:stretch}}

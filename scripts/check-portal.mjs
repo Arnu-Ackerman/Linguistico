@@ -25,7 +25,7 @@ if(requires.every(p=>fs.existsSync(path.join(root,p)))){
  }
  for(const src of ['portal-config.js','portal.js'])if(!portal.includes('src="'+src)&&!portal.includes('src="'+src+'?'))errors.push('portal.html missing script '+src);
  for(const src of ['monitoring.js','monitoring.css'])if(!monitor.includes(src))errors.push('monitoring.html missing '+src);
- for(const control of ['run-complete-check','check-approval','review-with-chatgpt','manual-overall','manual-results','manual-github-result'])
+ for(const control of ['run-complete-check','check-approval','review-with-chatgpt','manual-overall','manual-results','manual-github-result','request-manual-fix','request-manual-redeploy'])
   if(!monitor.includes('id="'+control+'"'))errors.push('monitoring.html missing manual-check control '+control);
  for(const field of ['andromedaAIEnabled: false','calendarOAuthEnabled: false'])if(!cfg.includes(field))errors.push('Integration default incorrectly enabled: '+field);
  if(/service_role|sb_secret_/.test(cfg))errors.push('Private Supabase key reference in public config.');
@@ -38,6 +38,9 @@ if(requires.every(p=>fs.existsSync(path.join(root,p)))){
  if(/setInterval|setTimeout\s*\(\s*refresh/i.test(read('monitoring.js')))errors.push('Dashboard must not poll in background.');
  if(!read('monitoring.js').includes("addEventListener('click',()=>approval.showModal())"))errors.push('Complete-check approval button is not connected.');
  if(!read('monitoring.js').includes('Promise.allSettled([runSiteChecks(),refresh(),fetchManualWorkflowStatus()])'))errors.push('Consolidated run must include all manual checks and GitHub statuses.');
+ if(read('monitoring.js').includes(`expect:['id="refresh-monitor"`))errors.push('Outdated monitoring ID in public site checks.');
+ if(!read('monitoring.js').includes("addEventListener('click',prepareFixRequest)"))errors.push('Manual repair request control missing.');
+ if(!read('monitoring.js').includes("addEventListener('click',openManualRedeploy)"))errors.push('Manual redeploy control missing.');
  if(/\nrefresh\(\);\s*\n\}\)\(\);/.test(read('monitoring.js')))errors.push('Background startup refresh is forbidden.');
 }
 if(fs.existsSync(path.join(root,'.github/workflows/site-checks.yml'))){

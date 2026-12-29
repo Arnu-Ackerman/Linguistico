@@ -19,7 +19,7 @@ async function load(path){
  return response.json();
 }
 const statusText=run=>run.conclusion||run.status||'unknown';
-const cssStatus=run=>run.conclusion==='success'?'success':['failure','cancelled','timed_out','action_required'].includes(run.conclusion)?'failure':'pending';
+const cssStatus=run=>run.conclusion==='success'?'success':run.conclusion==='cancelled'?'pending':['failure','timed_out','action_required'].includes(run.conclusion)?'failure':'pending';
 function item(title,url,small,status){
  const wrap=document.createElement('article');wrap.className='ops-item';
  const box=document.createElement('div'),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title;
@@ -37,7 +37,7 @@ function metric(id,text,detail,detailId){$(id).textContent=text;$(detailId).text
 function display(){
  const workflows=state.workflows,commits=state.commits;
  const pages=workflows.find(r=>/publish linguistico website|pages build and deployment/i.test(r.name)),quality=latest(workflows,'quality');
- const failures=workflows.filter(w=>w.conclusion&&w.conclusion!=='success').slice(0,10);
+ const failures=workflows.filter(w=>['failure','timed_out','action_required'].includes(w.conclusion)).slice(0,10);
  metric('#metric-deploy',pages?statusText(pages):'Unknown',pages?'Latest run '+ago(pages.created_at):'No recent deploy','#detail-deploy');
  metric('#metric-tests',quality?statusText(quality):'Unknown',quality?'Latest run '+ago(quality.created_at):'No recent check','#detail-tests');
  metric('#metric-commits',String(commits.length),'Latest changes from main','#detail-commits');
@@ -59,7 +59,7 @@ function display(){
 }
 const manualRun={at:null,results:[],githubSummary:null,githubRun:null,githubError:null};
 function report(){
- const f=state.workflows.filter(w=>w.conclusion&&w.conclusion!=='success');
+ const f=state.workflows.filter(w=>['failure','timed_out','action_required'].includes(w.conclusion));
  return [
  'Review Linguistico health and propose verified fixes. Use only Arnu-Ackerman/Linguistico.',
  'Retrieved: '+(state.updated||'not loaded'),
@@ -93,7 +93,7 @@ const publicChecks=[
 {title:'Homepage',path:'./',expect:['id="universe"','id="ecosystem"'],about:'Main page and navigation'},
 {title:'Learning hub',path:'learning-hub.html',expect:['id="placement"','learning-hub.js'],about:'Course and lesson builder page'},
 {title:'Student hub',path:'portal.html',expect:['id="dashboard"','portal.js'],about:'Student profile entry point (no personal data accessed)'},
-{title:'Owner dashboard',path:'monitoring.html',expect:['id="refresh-monitor"','id="manual-checks"'],about:'Monitoring page and check controls'},
+{title:'Owner dashboard',path:'monitoring.html',expect:['id="run-complete-check"','id="check-approval"','id="manual-checks"'],about:'Monitoring page, approval dialog and manual checks'},
 {title:'Lesson generator script',path:'course-builder.js',expect:['render(level,unit,title','priorityLibrary'],about:'Lesson builder and focus packs'},
 {title:'Student hub script',path:'portal.js',expect:['function render()','async function init()'],about:'Profile and plan UI script'},
 {title:'Monitoring script',path:'monitoring.js',expect:['function display()','async function refresh()'],about:'Dashboard UI script'},
@@ -194,6 +194,11 @@ function consolidatedReview(){
  }else{
   findings.push(insight('Some public checks were not verified','Review the individual check cards and rerun only when you choose.','wait'));
  }
+ const oldCancelled=state.workflows.find(w=>w.conclusion==='cancelled');
+ if(oldCancelled){
+  const laterSuccessful=state.workflows.some(w=>w.conclusion==='success'&&/publish linguistico website|pages build and deployment/i.test(w.name)&&new Date(w.created_at)>new Date(oldCancelled.created_at));
+  findings.push(insight(laterSuccessful?'Older cancelled build was superseded':'A build was cancelled',laterSuccessful?'A later publishing run succeeded. The cancelled build is historical and does not indicate that the current website is broken.':'No later successful publishing run was found in the retrieved history. Check the latest deployment status before making changes.','wait'));
+ }
  if(githubErrors){
   findings.push(insight('GitHub status partly unavailable',state.errors.concat(manualRun.githubError?[manualRun.githubError]:[]).join(' · ')+' API rate limits or network failures may prevent verification; do not interpret missing data as success.','fail'));
  }
@@ -204,7 +209,8 @@ function consolidatedReview(){
  if(manual){
   const isHead=!!latestSha&&manual.sha===latestSha;
   if(manual.status==='success'&&isHead)findings.push(insight('Manual GitHub code checks passed on latest commit','GitHub validated source files on commit '+latestSha.slice(0,7)+'.','ok'));
-  else if(['failure','cancelled','timed_out'].includes(manual.status))findings.push(insight('Manual GitHub checks need review','Last manually triggered code test: '+manual.status+'. Open its GitHub run to inspect which step failed or was cancelled.','fail'));
+  else if(['failure','timed_out'].includes(manual.status))findings.push(insight('Manual GitHub checks need review','Last manually triggered code test: '+manual.status+'. Open its GitHub run to inspect the failed steps.','fail'));
+  else if(manual.status==='cancelled')findings.push(insight('Manual code check cancelled','This is not automatically a code failure. Review the run and start a new manual check if needed.','wait'));
   else if(manual.status==='success')findings.push(insight('Last manual GitHub code check is outdated','The last passing manual check was on '+manual.sha.slice(0,7)+', not the latest commit. Run GitHub source checks manually if you need verification of the new code.','wait'));
   else findings.push(insight('Manual GitHub code checks: '+manual.status,'The workflow is not finished. It will not be polled; approve another complete check to update the result.','wait'));
  }else if(!manualRun.githubError){
@@ -212,7 +218,7 @@ function consolidatedReview(){
  }
  findings.push(insight('AI and private-data safeguards unchanged','No Andromeda model, paid AI service, student records or Preply/Calendar account data were accessed. The recommendations above were generated locally from status rules.','ok'));
  $('#insights').replaceChildren(...findings);
- const concernCount=failed.length+githubErrors+(!deploy||deploy.conclusion!=='success'?1:0)+(manual&&['failure','cancelled','timed_out'].includes(manual.status)?1:0);
+ const concernCount=failed.length+githubErrors+(!deploy||['failure','timed_out','action_required'].includes(deploy.conclusion)?1:0)+(manual&&['failure','timed_out'].includes(manual.status)?1:0);
  $('#metric-alerts').textContent=String(concernCount);
  $('#detail-alerts').textContent=concernCount?'Findings need review':'No confirmed failures in this run';
  if(manualRun.githubRun){
@@ -228,6 +234,8 @@ function consolidatedReview(){
  }
  $('#last-fetched').textContent='Checked '+new Date().toLocaleTimeString();
  $('#review-with-chatgpt').disabled=false;
+ $('#request-manual-fix').disabled=false;
+ $('#request-manual-redeploy').disabled=false;
 }
 async function runCompleteCheck(){
  const button=$('#run-complete-check');
@@ -245,6 +253,40 @@ async function runCompleteCheck(){
   button.disabled=false;button.textContent='▶ Run complete check';
  }
 }
+
+/* No arbitrary command execution on GitHub Pages.
+   Remediation requires a second explicit approval and GitHub owner authentication. */
+function prepareFixRequest(){
+ if(!manualRun.at){window.alert('Approve and run a complete check first.');return}
+ const failed=manualRun.results.filter(r=>r.status==='FAIL');
+ const repoUrl='https://github.com/Arnu-Ackerman/Linguistico';
+ const message=[
+  '### Linguistico manual repair request',
+  'Source: owner dashboard (public checks only)',
+  'Checked: '+manualRun.at,
+  'Current commit: '+(state.commits[0]?.sha||'unknown'),
+  'Failed website checks:',
+  ...(failed.length?failed.map(r=>'- '+r.title+': '+r.detail):['- No failed public route checks; investigate other reported errors manually.']),
+  'Latest quality workflow: '+(manualRun.githubSummary||'not run'),
+  '### Approval and safety',
+  '- Investigate and propose a minimal patch; do not modify student data.',
+  '- No automatic code changes or AI execution are authorised by opening this request.',
+  '- Request explicit owner approval before applying a fix.',
+  '- Verify latest source code and test the affected feature.'
+ ].join('\n');
+ const approved=window.confirm('Open a prefilled GitHub repair request? This sends public diagnostic details only after you submit it on GitHub. It will not execute code or create a commit.');
+ if(!approved)return;
+ const url=repoUrl+'/issues/new?title='+encodeURIComponent('Manual review: Linguistico monitoring findings')+'&body='+encodeURIComponent(message.slice(0,5000));
+ window.open(url,'_blank','noopener,noreferrer');
+}
+function openManualRedeploy(){
+ const ok=window.confirm('Open the GitHub publishing workflow? To redeploy, sign in as repository owner and explicitly click Run workflow on main. This dashboard will not trigger it.');
+ if(!ok)return;
+ window.open('https://github.com/Arnu-Ackerman/Linguistico/actions/workflows/publish-pages.yml','_blank','noopener,noreferrer');
+}
+$('#request-manual-fix').addEventListener('click',prepareFixRequest);
+$('#request-manual-redeploy').addEventListener('click',openManualRedeploy);
+
 function compactPublicReport(){
  const deploy=state.workflows.find(r=>/publish linguistico website|pages build and deployment/i.test(r.name));
  const sha=state.commits[0]?.sha?.slice(0,7)||'unknown';
