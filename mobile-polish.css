@@ -41,8 +41,8 @@ body.learning-hub-page .hero::after{
 body.learning-hub-page .hero>.wrap{position:relative;z-index:1}
 body.learning-hub-page .hero h1 span{color:#b99cff}
 body.learning-hub-page .hero .eyebrow{color:#cdb9ff}
-body.learning-hub-page .hero .btn.lime,
-body.learning-hub-page .cta .btn.lime{background:linear-gradient(130deg,#7453ed,#9a5eff);color:white;box-shadow:0 9px 27px #5338bf52}
+body.learning-hub-page .hero .btn.electric,
+body.learning-hub-page .cta .btn.electric{background:linear-gradient(130deg,#7453ed,#9a5eff);color:white;box-shadow:0 9px 27px #5338bf52}
 body.learning-hub-page .hero .btn.soft{background:#f0ecff;color:#352a63}
 body.learning-hub-page .btn:focus-visible,body.learning-hub-page a:focus-visible{outline-color:#b392ff}
 body.learning-hub-page .section.alt{background:#f2f0f9}
