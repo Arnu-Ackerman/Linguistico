@@ -1,0 +1,179 @@
+/*
+  Linguistico mobile layout repair — 2026-12-29
+  Scoped to site surfaces, layered after original page styles.
+  Desktop styles, curricula, student data and existing interactions remain intact.
+*/
+:root{--linguistico-electric-purple:#8558ff;--linguistico-violet-glow:#ac78ff;--linguistico-deep-emerald:#082d2b}
+body.learning-hub-page .hub-nav-toggle{display:none}
+html{max-width:100%;min-width:0}
+body{max-width:100%;min-width:0}
+img,svg,video,canvas,iframe{max-width:100%}
+:where(.wrap,.section,.panel,.preview,.content,.card,.course-part,.course-grid,.hero,.hero-layout,.hero-copy,.hero-visual,.site-header,.site-footer,.shell-bottom-nav){min-width:0}
+:where(.course-part,.preview,.record,.record-info){overflow-wrap:anywhere}
+
+/* The Learning Hub remains recognisably emerald, but gains violet accents
+   and a subtle digital grid instead of the lime-green orb. */
+body.learning-hub-page{--ink:#123b37;--muted:#596d68;--plum:#744de0;--mint:#bba6ff;--aqua:#e9e2fc;color:var(--ink);background:#f7f8fb}
+body.learning-hub-page .hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(circle at 86% 16%,rgba(132,84,255,.23),transparent 31%),
+  linear-gradient(112deg,#061e1e 0%,#0a3933 52%,#0c353c 100%);
+}
+body.learning-hub-page .hero::before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.23;
+ background:
+   linear-gradient(90deg,rgba(145,199,188,.15) 1px,transparent 1px),
+   linear-gradient(rgba(145,199,188,.1) 1px,transparent 1px);
+ background-size:30px 30px;
+ mask-image:linear-gradient(to right,transparent 5%,#000 80%);
+}
+body.learning-hub-page .hero::after{
+ content:"";pointer-events:none;position:absolute;z-index:0;
+ right:-7%;top:9%;width:min(43vw,460px);height:min(43vw,460px);
+ transform:rotate(-19deg) perspective(780px) rotateY(-18deg);
+ border-radius:41%;
+ background:radial-gradient(circle at 38% 30%,#f0dbffb0,transparent 21%),linear-gradient(140deg,#ab70ffb3,#6d3fdca8 48%,#36226e80);
+ border:1px solid #dac4ff85;
+ box-shadow:0 0 85px rgba(129,83,255,.38),inset 13px 16px 34px #f3e6ff35;
+ opacity:.9;
+}
+body.learning-hub-page .hero>.wrap{position:relative;z-index:1}
+body.learning-hub-page .hero h1 span{color:#b99cff}
+body.learning-hub-page .hero .eyebrow{color:#cdb9ff}
+body.learning-hub-page .hero .btn.lime,
+body.learning-hub-page .cta .btn.lime{background:linear-gradient(130deg,#7453ed,#9a5eff);color:white;box-shadow:0 9px 27px #5338bf52}
+body.learning-hub-page .hero .btn.soft{background:#f0ecff;color:#352a63}
+body.learning-hub-page .btn:focus-visible,body.learning-hub-page a:focus-visible{outline-color:#b392ff}
+body.learning-hub-page .section.alt{background:#f2f0f9}
+body.learning-hub-page .card:nth-child(3n+3){background:#e5f1f5}
+body.learning-hub-page .cta{background:linear-gradient(120deg,#0b2b2b,#164340 70%,#312b5d)}
+body.learning-hub-page .pill{color:#6045a1}
+body.learning-hub-page .course-unit-card{background:linear-gradient(145deg,#f1ecff,#eff9fd)}
+
+/* Keep the site-wide assistant emerald but turn its green star/orb vivid purple. */
+#andromeda-launch{background:linear-gradient(135deg,#0b3433,#234a4b);border:1px solid #805fe4!important;box-shadow:0 10px 32px #211d5b3d}
+#andromeda-launch .star{background:linear-gradient(145deg,#a579ff,#7650ed);color:#fff;box-shadow:0 0 0 2px #d0bbff55,0 0 19px #9b64ff8f}
+.andromeda-head{background:linear-gradient(112deg,#092b2b,#40316e)}
+.andromeda-head .avatar{background:#8e61f4;color:#fff}
+.andromeda-message.me{background:#ece6ff;color:#37285d}
+.andromeda-form button{background:#7653e7;color:white}
+
+@media(max-width:900px){
+  body.v2-site .site-header{max-width:100%;width:100%}
+  body.v2-site .header-inner{max-width:100%;min-width:0}
+  body.v2-site .hero-layout,body.v2-site .hero-copy,body.v2-site .hero-visual{max-width:100%;min-width:0}
+  body.v2-site .success-shell{grid-template-columns:minmax(0,1fr)}
+  body.v2-site .success-copy,body.v2-site .success-graph-frame{min-width:0;max-width:100%}
+}
+
+/* Physical phone screens / installed PWA portrait mode. */
+@media(max-width:740px){
+  html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0;overflow-x:clip}
+  main,header,footer,section,.section,.hero,.cta{box-sizing:border-box;max-width:100%;min-width:0}
+  img,iframe,video,svg{height:auto}
+  input,textarea,select{max-width:100%;min-width:0}
+  :where(.wrap,.section,.panel,.preview,.course-grid,.unit,.grid,.fields,.filters,.unitgrid){min-width:0;max-width:100%}
+
+  body.learning-hub-page>header{width:100%!important;max-width:100%!important;min-width:0;margin:0;padding:0 16px!important}
+  body.learning-hub-page>header>div{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%!important;max-width:100%;min-width:0;padding:12px 0!important}
+  body.learning-hub-page>header .brand{font-size:19px!important;min-width:0;flex:1}
+  body.learning-hub-page>header .brand img{flex:0 0 32px;width:32px;max-height:32px}
+  body.learning-hub-page .hub-nav-toggle{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 13px;flex:none;color:#5132af;background:#eee7ff;border:1px solid #d6c9fb;border-radius:11px;font-size:12px;font-weight:800}
+  body.learning-hub-page #hub-nav{display:none;order:3;flex:1 1 100%;width:100%;min-width:0;overflow:visible;white-space:normal;padding:6px 0 12px!important}
+  body.learning-hub-page #hub-nav[data-open="true"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+  body.learning-hub-page #hub-nav a{white-space:normal;display:flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:10px 7px;border-radius:11px;background:#f6f3ff;color:#4b3c83;border:1px solid #e2daf8;font-size:12px!important;line-height:1.24}
+  body.learning-hub-page #hub-nav a:focus-visible,body.learning-hub-page #hub-nav a:active{background:#e7ddff}
+  body.learning-hub-page>header .shell-identity{display:none!important}
+  body.learning-hub-page .hero{width:100%!important;min-height:0;padding:58px 19px 62px!important}
+  body.learning-hub-page .hero .wrap{width:100%;max-width:100%;margin:0}
+  body.learning-hub-page .hero h1{font-size:clamp(37px,9.6vw,56px)!important;line-height:1.08;letter-spacing:-.052em!important;overflow-wrap:normal}
+  body.learning-hub-page .hero h1 br{display:none}
+  body.learning-hub-page .hero p:not(.small){font-size:16px;line-height:1.6}
+  body.learning-hub-page .hero::after{width:215px;height:215px;right:-74px;top:17%;opacity:.58}
+  body.learning-hub-page .hero::before{background-size:22px 22px;opacity:.17}
+  body.learning-hub-page .hero .btn{display:flex;width:100%;max-width:320px;justify-content:center;margin:12px 0 0!important;min-height:46px}
+  body.learning-hub-page .section{width:100%;padding:44px 18px!important}
+  body.learning-hub-page .section .wrap{width:100%;max-width:100%}
+  body.learning-hub-page .section h2{font-size:clamp(29px,7.8vw,42px)}
+  body.learning-hub-page .panel{width:100%;min-width:0;max-width:100%;padding:17px!important}
+  body.learning-hub-page .grid,body.learning-hub-page .fields,body.learning-hub-page .filters,body.learning-hub-page .unitgrid,body.learning-hub-page #unit-lesson-out .course-grid{grid-template-columns:minmax(0,1fr)!important}
+  body.learning-hub-page .actions{display:flex;flex-wrap:wrap;gap:9px}
+  body.learning-hub-page .actions>*{min-width:min(100%,135px);max-width:100%}
+  body.learning-hub-page .actions .btn{min-height:44px;text-align:center}
+  body.learning-hub-page .unit,body.learning-hub-page .preview{max-width:100%;overflow-wrap:anywhere}
+  body.learning-hub-page .course-grid>*{grid-column:auto!important;min-width:0}
+  body.learning-hub-page .lesson-customize label{min-width:0!important;flex:1 1 100%!important}
+  body.learning-hub-page #unit-lesson-out .course-part{padding:14px;min-width:0}
+  body.learning-hub-page .cta{padding:40px 19px}
+  body.learning-hub-page footer{padding-bottom:20px}
+
+  body.v2-site>main,body.v2-site>footer{width:100%;max-width:100%;min-width:0}
+  body.v2-site .site-header{padding:0!important}
+  body.v2-site .site-header .header-inner{width:100%!important;padding:0 14px!important;min-height:68px;flex-wrap:nowrap}
+  body.v2-site .brand-logo{flex:1;min-width:0}
+  body.v2-site .header-actions{min-width:0;flex:none}
+  body.v2-site .hero-layout{width:100%;padding-left:17px;padding-right:17px}
+  body.v2-site .hero-copy h1{overflow-wrap:break-word;max-width:100%}
+  body.v2-site .hero-visual{overflow:visible;max-width:100%}
+  body.v2-site .hero-dashboard{max-width:90%}
+  body.v2-site .universe-intro,body.v2-site .universe-hud{max-width:100%}
+  body.v2-site .section-wrap,body.v2-site .success-graph{width:100%;max-width:100%;min-width:0}
+  body.v2-site .success-shell{display:grid;grid-template-columns:minmax(0,1fr)!important;max-width:100%}
+  body.v2-site .success-copy,body.v2-site .success-graph-frame{max-width:100%;min-width:0}
+  body.v2-site .success-visual{max-width:100%;min-width:0}
+  body.v2-site .success-levels{left:12px;right:12px;min-width:0;gap:7px}
+  body.v2-site .level-step{min-width:0;padding:9px 8px}
+  body.v2-site .level-step span{overflow-wrap:anywhere}
+  body.v2-site .plan-grid,body.v2-site .bento{grid-template-columns:minmax(0,1fr)}
+  body.v2-site .site-footer{max-width:100%}
+
+  body.portal-page .mast,body.monitor-page .mast{width:100%;flex-wrap:wrap;gap:8px;padding:12px 15px!important}
+  body.portal-page .mast .logo,body.monitor-page .mast .logo{min-width:0;flex:1}
+  body.portal-page .mast nav,body.monitor-page .mast nav{display:flex;gap:7px;width:100%;max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+  body.portal-page .mast nav>a,body.monitor-page .mast nav>a,body.portal-page .mast nav button,body.monitor-page .mast nav button{white-space:nowrap;min-height:42px;display:inline-flex;align-items:center;padding:7px 10px;border-radius:9px;background:#f3effd;color:#544480}
+  body.portal-page .app-shell,body.monitor-page .app-shell{width:100%;max-width:100%;min-width:0;padding-left:15px;padding-right:15px}
+  body.portal-page .auth-shell,body.portal-page .dashboard-grid{grid-template-columns:minmax(0,1fr)}
+  body.portal-page .dashboard-head{max-width:100%;overflow-wrap:anywhere}
+  body.portal-page .side-nav{display:flex;overflow-x:auto;max-width:100%;flex-wrap:nowrap}
+  body.portal-page .side-nav button{flex:none;white-space:nowrap}
+  body.portal-page .content,body.portal-page .side{max-width:100%;min-width:0}
+  body.portal-page .section-head{flex-wrap:wrap}
+  body.portal-page .record,body.portal-page .record-info{max-width:100%;min-width:0}
+  body.monitor-page .ops-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.monitor-page .ops-panels{grid-template-columns:minmax(0,1fr)}
+  body.monitor-page .ops-panel,body.monitor-page .manual-check-panel{max-width:100%;min-width:0}
+  body.monitor-page .ops-panel-head{flex-wrap:wrap}
+  body.monitor-page .manual-results{grid-template-columns:minmax(0,1fr)}
+  body.monitor-page .repair-actions{flex-direction:column}
+  body.monitor-page .ops-item{max-width:100%;overflow-wrap:anywhere}
+
+  #andromeda-launch{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:12px;padding:10px 13px}
+  #andromeda-launch .star{width:27px;height:27px}
+  #andromeda-panel{width:100%!important;max-width:100%;height:100dvh;left:0;right:0;bottom:0;border-radius:0}
+  .shell-bottom-nav{width:100%;max-width:100%;min-width:0}
+}
+@media(max-width:400px){
+ body.v2-site .nav-cta{padding:9px 10px;font-size:10px}
+ body.v2-site .hero-visual{height:300px}
+ body.v2-site .success-copy{padding:22px}
+ body.v2-site .success-graph-frame{padding:14px}
+ body.learning-hub-page .hero h1{font-size:clamp(35px,9.3vw,44px)!important}
+ body.learning-hub-page #hub-nav a{font-size:11px!important}
+}
+@media(max-width:740px) and (display-mode:standalone){
+ body.learning-hub-page .hero{padding-bottom:52px!important}
+ .shell-bottom-nav{padding-bottom:calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #072c2933}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ #andromeda-launch{bottom:calc(84px + env(safe-area-inset-bottom))}
+ #andromeda-panel{bottom:0;height:100dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ body.learning-hub-page .hero::after{transform:none}
+}
+@media print{
+ body{max-width:none!important;width:auto!important}
+ .hub-nav-toggle{display:none!important}
+}
+
+@media(max-width:740px){body.legacy-page header{width:100%;max-width:100%;min-width:0}body.legacy-page main,body.legacy-page footer{max-width:100%;min-width:0}body.legacy-page .hero{max-width:100%;min-width:0}}

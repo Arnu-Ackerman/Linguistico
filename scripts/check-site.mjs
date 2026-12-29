@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Dependency-free Linguistico static-site guardrail.
-// Runs on every push, pull request and scheduled CI invocation.
+// Manually dispatched via GitHub Actions or run locally; no scheduled checks.
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -56,6 +56,26 @@ const home=exists('index.html')?fs.readFileSync(path.join(root,'index.html'),'ut
 for(const identifier of ['id="universe"','id="ecosystem"','id="experience"','id="pathway"','id="plans"','id="open-andromeda"'])if(!home.includes(identifier))errors.push('V2 homepage missing '+identifier);
 for(const file of ['v2.css','v2.js','app-shell.js'])if(!home.includes('src="'+file)&&!home.includes('href="'+file))errors.push('V2 homepage does not load '+file);
 if(exists('manifest.webmanifest')){try{const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));if(!manifest.start_url)errors.push('PWA manifest missing start_url');}catch(e){errors.push('Invalid PWA manifest JSON: '+e.message)}}
+// Mobile site regression guards: keep the installed PWA, navigation and style layers aligned.
+if(exists('mobile-polish.css')){
+ const mobile=fs.readFileSync(path.join(root,'mobile-polish.css'),'utf8');
+ for(const marker of ['learning-hub-page','hub-nav-toggle','v2-site','portal-page','monitor-page','andromeda-launch','@media(max-width:740px)']){
+  if(!mobile.includes(marker))errors.push('Mobile stylesheet missing '+marker);
+ }
+}else errors.push('Missing mobile-polish.css');
+for(const page of ['index.html','learning-hub.html','portal.html','monitoring.html','legacy-home.html']){
+ if(exists(page)&&!fs.readFileSync(path.join(root,page),'utf8').includes('mobile-polish.css'))errors.push(page+' does not include the shared mobile stylesheet');
+}
+if(exists('learning-hub.html')){
+ const hub=fs.readFileSync(path.join(root,'learning-hub.html'),'utf8');
+ for(const id of ['hub-nav-toggle','hub-nav'])if(!hub.includes('id="'+id+'"'))errors.push('Learning Hub missing mobile menu ID '+id);
+}
+if(exists('app-shell.js')){
+ const shell=fs.readFileSync(path.join(root,'app-shell.js'),'utf8');
+ if(!shell.includes("menu.addEventListener('click'"))errors.push('Mobile Learning Hub menu is not interactive');
+}
+if(exists('service-worker.js')&&!fs.readFileSync(path.join(root,'service-worker.js'),'utf8').includes("'./mobile-polish.css'"))errors.push('Offline app does not cache mobile stylesheet');
+
 for(const w of [...new Set(warnings)])console.warn('WARN',w);
 for(const e of [...new Set(errors)])console.error('FAIL',e);
 console.log('Checked '+htmlFiles.length+' HTML files and '+jsFiles.length+' JavaScript files.');

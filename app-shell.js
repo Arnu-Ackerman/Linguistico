@@ -2,6 +2,21 @@
 'use strict';
 const onHub=location.pathname.toLowerCase().includes('learning-hub');
 const $=s=>document.querySelector(s);
+/* Accessible compact menu for the Learning Hub PWA on narrow screens. */
+if(onHub){
+  const menu=$('#hub-nav-toggle'), links=$('#hub-nav');
+  if(menu&&links){
+    const close=()=>{links.dataset.open='false';menu.setAttribute('aria-expanded','false');};
+    menu.addEventListener('click',()=>{
+      const open=menu.getAttribute('aria-expanded')!=='true';
+      menu.setAttribute('aria-expanded',String(open));
+      links.dataset.open=String(open);
+    });
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus();}});
+  }
+}
+
 const routes=onHub?[
 ['⌂','Home','./'],['✦','Learn','#students'],['▤','Lessons','#resources'],['◎','My path','#placement']
 ]:[['⌂','Home','./'],['✦','Learn','learning-hub.html#students'],['▤','Lessons','learning-hub.html#resources'],['◎','My path','learning-hub.html#placement']];
