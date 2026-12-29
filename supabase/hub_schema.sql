@@ -1,5 +1,5 @@
 -- Linguistico V2 account hub. Run ONLY in a dedicated Linguistico Supabase project.
--- Separate from Hello Earth / WILKOEK. No AI prompts or personal data are exported.
+-- No AI prompts or personal data are exported.
 -- Requires Supabase Auth. All exposed tables have owner-scoped Row Level Security.
 create extension if not exists pgcrypto;
 
