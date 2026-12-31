@@ -76,6 +76,34 @@ if(exists('app-shell.js')){
 }
 if(exists('service-worker.js')&&!fs.readFileSync(path.join(root,'service-worker.js'),'utf8').includes("'./mobile-polish.css'"))errors.push('Offline app does not cache mobile stylesheet');
 
+// Branding assets and offline app icons must stay in sync.
+const brandPages=['index.html','learning-hub.html','portal.html','monitoring.html'];
+for(const page of brandPages){
+ if(!exists(page))continue;
+ const html=fs.readFileSync(path.join(root,page),'utf8');
+ if(!html.includes('orbital-brand')||!html.includes('brand.css?v=1')||!html.includes('icon.svg?v=orbital-l'))errors.push(page+' missing Orbital L header branding');
+}
+if(!exists('brand.css'))errors.push('Missing shared Orbital L stylesheet');
+if(exists('manifest.webmanifest')&&exists('service-worker.js')){
+ try{
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+  const cache=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
+  for(const asset of ['brand.css?v=1','icon.svg?v=orbital-l','assets/brand/apple-touch-icon.png']){
+   if(!cache.includes("'./"+asset+"'"))errors.push('Offline shell missing '+asset);
+  }
+  for(const icon of manifest.icons||[]){
+   if(!exists(icon.src)){errors.push('Manifest icon missing '+icon.src);continue;}
+   if(!cache.includes("'./"+icon.src+"'"))errors.push('Offline shell missing '+icon.src);
+   if(icon.type==='image/png'){
+    const png=fs.readFileSync(path.join(root,icon.src));
+    if(png.length<24||png.toString('ascii',12,16)!=='IHDR'||icon.sizes!==png.readUInt32BE(16)+'x'+png.readUInt32BE(20))errors.push('Manifest icon size mismatch: '+icon.src);
+   }
+  }
+  if(!(manifest.icons||[]).some(i=>i.purpose==='maskable'&&i.sizes==='512x512'))errors.push('Missing 512px maskable app icon');
+  if(!(manifest.icons||[]).some(i=>i.purpose==='any'&&i.sizes==='192x192')||!(manifest.icons||[]).some(i=>i.purpose==='any'&&i.sizes==='512x512'))errors.push('Missing standard PWA icon sizes');
+ }catch(e){errors.push('Branding asset validation failed: '+e.message)}
+}
+
 for(const w of [...new Set(warnings)])console.warn('WARN',w);
 for(const e of [...new Set(errors)])console.error('FAIL',e);
 console.log('Checked '+htmlFiles.length+' HTML files and '+jsFiles.length+' JavaScript files.');

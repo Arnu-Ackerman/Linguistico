@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">Linguistico — Orbital L</title>
+  <defs>
+    <linearGradient id="orbital" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="85" y2="82">
+      <stop stop-color="#8959F5"/>
+      <stop offset=".52" stop-color="#B65DDE"/>
+      <stop offset="1" stop-color="#FF70BB"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="#101923"/>
+  <g transform="translate(19 16)">
+    <ellipse cx="45" cy="48" rx="49" ry="22" transform="rotate(-38 45 48)" fill="none" stroke="url(#orbital)" stroke-width="4.5"/>
+    <path d="M29 15V66Q29 72 36 72H67" fill="none" stroke="url(#orbital)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="81" cy="20" r="5" fill="#C6FFED"/>
+  </g>
+</svg>

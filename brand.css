@@ -1,0 +1,43 @@
+/* Orbital L identity: only the branded header link changes.
+   Keep navigation, existing light surfaces and all dashboard themes intact. */
+header .orbital-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  gap: 7px;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  padding: 5px 10px 5px 5px;
+  border-radius: 12px;
+  background: #101923;
+  color: #fff;
+  white-space: nowrap;
+  text-decoration: none;
+}
+header .orbital-brand:hover { color: #fff; }
+header .orbital-brand:focus-visible { outline: 2px solid #8959f5; outline-offset: 3px; }
+header .orbital-brand img { flex: 0 0 auto; object-fit: contain; }
+header .orbital-brand small, header.mast .orbital-brand small { color: #c6ffed; }
+
+/* The previous shared mobile rules stretch brand links; keep this lockup compact
+   so it does not extend into adjacent navigation or install controls. */
+@media (max-width: 740px) {
+  body.v2-site .site-header .orbital-brand,
+  body.learning-hub-page > header .orbital-brand,
+  body.portal-page .mast .orbital-brand,
+  body.monitor-page .mast .orbital-brand {
+    flex: 0 0 auto;
+    width: max-content;
+  }
+}
+@media (max-width: 400px) {
+  body.v2-site .site-header .orbital-brand {
+    gap: 5px;
+    padding: 4px 7px 4px 4px;
+    font-size: 17px;
+  }
+  body.v2-site .site-header .orbital-brand img { width: 32px; height: 32px; }
+  body.v2-site .site-header .orbital-brand small { letter-spacing: .1em; }
+}
