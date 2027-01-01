@@ -8,7 +8,7 @@ body.learning-hub-page .hub-nav-toggle{display:none}
 html{max-width:100%;min-width:0}
 body{max-width:100%;min-width:0}
 img,svg,video,canvas,iframe{max-width:100%}
-:where(.wrap,.section,.panel,.preview,.content,.card,.course-part,.course-grid,.hero,.hero-layout,.hero-copy,.hero-visual,.site-header,.site-footer,.shell-bottom-nav){min-width:0}
+:where(.wrap,.section,.panel,.preview,.content,.card,.course-part,.course-grid,.hero,.hero-layout,.hero-copy,.site-header,.site-footer,.shell-bottom-nav){min-width:0}
 :where(.course-part,.preview,.record,.record-info){overflow-wrap:anywhere}
 
 /* The Learning Hub remains recognisably emerald, but gains violet accents
@@ -62,7 +62,7 @@ body.learning-hub-page .course-unit-card{background:linear-gradient(145deg,#f1ec
 @media(max-width:900px){
   body.v2-site .site-header{max-width:100%;width:100%}
   body.v2-site .header-inner{max-width:100%;min-width:0}
-  body.v2-site .hero-layout,body.v2-site .hero-copy,body.v2-site .hero-visual{max-width:100%;min-width:0}
+  body.v2-site .hero-layout,body.v2-site .hero-copy{max-width:100%;min-width:0}
   body.v2-site .success-shell{grid-template-columns:minmax(0,1fr)}
   body.v2-site .success-copy,body.v2-site .success-graph-frame{min-width:0;max-width:100%}
 }
@@ -113,11 +113,7 @@ body.learning-hub-page .course-unit-card{background:linear-gradient(145deg,#f1ec
   body.v2-site .site-header .header-inner{width:100%!important;padding:0 14px!important;min-height:68px;flex-wrap:nowrap}
   body.v2-site .brand-logo{flex:1;min-width:0}
   body.v2-site .header-actions{min-width:0;flex:none}
-  body.v2-site .hero-layout{width:100%;padding-left:17px;padding-right:17px}
   body.v2-site .hero-copy h1{overflow-wrap:break-word;max-width:100%}
-  body.v2-site .hero-visual{overflow:visible;max-width:100%}
-  body.v2-site .hero-dashboard{max-width:90%}
-  body.v2-site .universe-intro,body.v2-site .universe-hud{max-width:100%}
   body.v2-site .section-wrap,body.v2-site .success-graph{width:100%;max-width:100%;min-width:0}
   body.v2-site .success-shell{display:grid;grid-template-columns:minmax(0,1fr)!important;max-width:100%}
   body.v2-site .success-copy,body.v2-site .success-graph-frame{max-width:100%;min-width:0}
@@ -155,7 +151,6 @@ body.learning-hub-page .course-unit-card{background:linear-gradient(145deg,#f1ec
 }
 @media(max-width:400px){
  body.v2-site .nav-cta{padding:9px 10px;font-size:10px}
- body.v2-site .hero-visual{height:300px}
  body.v2-site .success-copy{padding:22px}
  body.v2-site .success-graph-frame{padding:14px}
  body.learning-hub-page .hero h1{font-size:clamp(35px,9.3vw,44px)!important}

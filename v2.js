@@ -68,42 +68,51 @@ levelLink.textContent='Build an '+level+' learning plan ↗';levelLink.href='lea
 $$('[data-select-level]').forEach(b=>b.addEventListener('click',()=>chooseLevel(b.dataset.selectLevel)));
 const openAndromeda=$('#open-andromeda');
 openAndromeda?.addEventListener('click',()=>{const launch=$('#andromeda-launch');if(launch)launch.click();else window.location.href='learning-hub.html'});
-const scene=$('#universe'),nodes=$$('.universe-node'),world=$('.universe-world'),fill=$('#universe-fill'),current=$('#universe-current'),scrollNote=$('.universe-scrollnote');
-if(scene&&nodes.length&&world&&fill&&current){
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- const titles=['First Contact','Everyday Explorer','Connected Worlds','Professional Horizon','Beyond Fluency','Language Mastery'];
- let raf=0,previousActive=-1;
- function update(){
-  raf=0;
-  if(reduced.matches){world.style.transform='none';nodes.forEach(n=>{n.style.transform='';n.style.opacity='';n.style.visibility='';n.style.pointerEvents=''});return}
-  const bounds=scene.getBoundingClientRect();
-  const distance=Math.max(1,scene.offsetHeight-innerHeight);
-  const progress=Math.max(0,Math.min(1,-bounds.top/distance));
-  const camera=progress*(nodes.length-1),near=Math.min(nodes.length-1,Math.round(camera));
-  const desktop=innerWidth>650;
-  const trackX=Math.sin(camera*.48)*(desktop?27:8);
-  world.style.transform='rotateY('+Math.sin(camera*.55)*1.2+'deg) translate3d('+trackX.toFixed(1)+'px,'+Math.sin(camera*.78)*9+'px,0)';
-  const sideSpace=Math.min(innerWidth*(desktop?.235:.115),desktop?285:55);
+const scene=$('#universe'),hero=$('.hero-v2'),nodes=$$('.universe-node'),hud=$('.universe-hud');
+if(scene&&nodes.length){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),last=nodes.length-1;
+ let frame=0,start=0,distance=0,active=0,previous=-1;
+ const stops=nodes.map((node,i)=>{
+  const button=document.createElement('button');
+  button.textContent=node.dataset.level;
+  button.setAttribute('aria-label',node.dataset.level+' · '+node.querySelector('strong').textContent);
+  button.onclick=()=>reduced.matches?render(i):scrollTo({top:start+distance*i/last,behavior:'smooth'});
+  hud.append(button);
+  return button;
+ });
+ function render(camera){
+  if(camera===previous)return;
+  previous=camera;
+  active=Math.round(camera);
+  hero.style.setProperty('--road',(camera*624%78)+'px');
   nodes.forEach((node,i)=>{
-    const d=i-camera,z=48-d*515,side=i%2===0?1:-1;
-    const x=side*sideSpace+(Math.sin(i*1.9)*11);
-    const y=Math.sin(i*2.2)*(desktop?39:17);
-    const visible=d>=-0.78&&d<=2.7;
-    node.style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),calc(-50% + '+y.toFixed(1)+'px),'+z.toFixed(1)+'px) rotateY('+(-side*(desktop?10:4))+'deg)';
-    node.style.visibility=visible?'visible':'hidden';
-    node.style.opacity=visible?String(Math.max(0,Math.min(1,1.4-Math.abs(d)*.6))):'0';
-    node.style.pointerEvents=Math.abs(d)<.7?'auto':'none';
-    node.tabIndex=Math.abs(d)<.7?0:-1;
+   const d=i-camera,side=i%2?1:-1;
+   stops[i].setAttribute('aria-pressed',i===active);
+   node.hidden=reduced.matches?i!==active:d<=-.7||d>=1.45;
+   node.tabIndex=i===active?0:-1;
+   if(node.hidden)return;
+   node.style.transform=`translate3d(-50%,${-Math.min(0,d)*145}%,${-d*(d<0?105:470)}px) rotateY(${side*12}deg)`;
+   node.style.opacity=Math.min(1,1.2-d*.35,(d+.7)*4.4,(1.45-d)*2);
   });
-  fill.style.width=(progress*100).toFixed(2)+'%';
-  if(previousActive!==near){current.textContent=nodes[near].dataset.level+' · '+titles[near];previousActive=near;}
-  if(scrollNote)scrollNote.style.opacity=String(Math.max(0,1-progress*12));
  }
- function requestUpdate(){if(!raf)raf=requestAnimationFrame(update)}
- document.addEventListener('scroll',requestUpdate,{passive:true});
- window.addEventListener('resize',requestUpdate,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestUpdate()});
- reduced.addEventListener?.('change',requestUpdate);
- requestUpdate();
+ function update(){
+  frame=0;
+  const progress=Math.max(0,Math.min(1,(scrollY-start)/distance));
+  const camera=progress*last;
+  render(reduced.matches?active:camera-Math.sin(camera*2*Math.PI)*.14);
+ }
+ function measure(){
+  const top=Math.min($('.site-header').offsetHeight,innerHeight-hero.offsetHeight-($('.shell-bottom-nav')?.offsetHeight||0));
+  hero.style.setProperty('--pinned',top+'px');
+  start=scene.getBoundingClientRect().top+scrollY-top;
+  previous=-1;
+  distance=Math.max(1,scene.offsetHeight-hero.offsetHeight);
+  update();
+ }
+ new ResizeObserver(measure).observe(hero);
+ window.addEventListener('resize',measure);
+ reduced.addEventListener('change',measure);
+ document.addEventListener('scroll',()=>{if(!frame&&!reduced.matches)frame=requestAnimationFrame(update)},{passive:true});
+ measure();
 }
 })();

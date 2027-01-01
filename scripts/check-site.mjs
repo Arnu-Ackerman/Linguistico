@@ -88,14 +88,15 @@ if(exists('manifest.webmanifest')&&exists('service-worker.js')){
  try{
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
   const cache=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
-  for(const asset of ['brand.css?v=1','icon.svg?v=orbital-l','assets/brand/apple-touch-icon.png']){
+  for(const asset of ['brand.css?v=1','icon.svg?v=orbital-l','assets/brand/apple-touch-icon.png?v=orbital-l','assets/level-ride.webp']){
    if(!cache.includes("'./"+asset+"'"))errors.push('Offline shell missing '+asset);
   }
   for(const icon of manifest.icons||[]){
-   if(!exists(icon.src)){errors.push('Manifest icon missing '+icon.src);continue;}
+   const file=icon.src.split('?')[0];
+   if(!exists(file)){errors.push('Manifest icon missing '+icon.src);continue;}
    if(!cache.includes("'./"+icon.src+"'"))errors.push('Offline shell missing '+icon.src);
    if(icon.type==='image/png'){
-    const png=fs.readFileSync(path.join(root,icon.src));
+    const png=fs.readFileSync(path.join(root,file));
     if(png.length<24||png.toString('ascii',12,16)!=='IHDR'||icon.sizes!==png.readUInt32BE(16)+'x'+png.readUInt32BE(20))errors.push('Manifest icon size mismatch: '+icon.src);
    }
   }

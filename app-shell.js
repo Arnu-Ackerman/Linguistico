@@ -27,7 +27,7 @@ const title=document.createElement('span');title.className='shell-identity';titl
 const header=$('header');if(header)header.append(title);
 let promptEvent;
 const install=document.createElement('button');install.type='button';install.className='shell-install';install.textContent='Install app';
-if(header)header.append(install);
+if(header)($('.header-actions')||header).append(install);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;install.classList.add('is-ready')});
 window.addEventListener('appinstalled',()=>{install.classList.remove('is-ready');promptEvent=null});
 install.addEventListener('click',async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;install.classList.remove('is-ready')}});
